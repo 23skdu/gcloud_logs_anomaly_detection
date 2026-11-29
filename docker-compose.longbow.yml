@@ -14,7 +14,7 @@ services:
       retries: 3
 
   quarrel:
-    image: ghcr.io/23skdu/longbow-quarrel:latest
+    image: ghcr.io/23skdu/quarrel:latest
     ports:
       - "8080:8080"
     environment:

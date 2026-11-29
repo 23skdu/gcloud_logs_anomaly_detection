@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
 
   quarrel:
-    image: ghcr.io/23skdu/longbow-quarrel:latest
+    image: ghcr.io/23skdu/quarrel:latest
     container_name: quarrel-inference
     ports:
       - "8080:8080"

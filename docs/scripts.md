@@ -62,7 +62,7 @@ gcloud-anomaly detect --store-vector
 
 ## 2. LLM Summarizer (`scripts/gcloud_logs_llmsummary.py`)
 
-Fetches recent log entries within a configurable time window and uses a Large Language Model to synthesize an operational summary. Supports **Google Gemini**, **Longbow-Quarrel**, and **Ollama**.
+Fetches recent log entries within a configurable time window and uses a Large Language Model to synthesize an operational summary. Supports **Google Gemini**, **Quarrel**, and **Ollama**.
 
 ### Execution
 

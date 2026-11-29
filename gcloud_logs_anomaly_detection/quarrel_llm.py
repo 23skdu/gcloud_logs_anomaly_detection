@@ -1,4 +1,4 @@
-"""Longbow-Quarrel LLM wrapper for LangChain."""
+"""Quarrel LLM wrapper for LangChain."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ OPENAI_AVAILABLE = True
 
 
 class QuarrelLLM(LLM):
-    """LangChain LLM wrapper for Longbow-Quarrel OpenAI-compatible API."""
+    """LangChain LLM wrapper for Quarrel OpenAI-compatible API."""
 
     base_url: str = "http://localhost:8080"
     api_key: str = ""

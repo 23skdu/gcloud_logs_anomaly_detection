@@ -55,7 +55,7 @@ flowchart TD
 Provides multi-backend log synthesis:
 
 - **Google Gemini**: Via `langchain-google-genai` and ADC.
-- **Longbow-Quarrel**: High-performance local GGUF model runner with an OpenAI-compatible API (`http://localhost:8080/v1`).
+- **Quarrel**: High-performance local GGUF model runner with an OpenAI-compatible API (`http://localhost:8080/v1`).
 - **Ollama**: Local lightweight model runner (`smollm2:135m`).
 
 ### 4. DevSecOps & Containerization

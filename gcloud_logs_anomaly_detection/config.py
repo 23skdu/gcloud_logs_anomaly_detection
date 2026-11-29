@@ -135,7 +135,7 @@ class LongbowConfig(BaseSettings):
 
 
 class QuarrelConfig(BaseSettings):
-    """Configuration for Longbow-Quarrel inference."""
+    """Configuration for Quarrel inference."""
 
     base_url: str = Field(default="http://localhost:8080", description="Quarrel API base URL")
     api_key: str = Field(default="", description="Quarrel API key")
