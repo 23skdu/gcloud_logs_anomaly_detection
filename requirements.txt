@@ -11,7 +11,7 @@ google-cloud-logging==3.17.1
 seaborn==0.13.2
 matplotlib==3.11.2
 langchain==1.5.2
-langchain-google-genai==4.5.3
+langchain-google-genai==4.5.4
 langchain-ollama==1.2.0
 langchain-text-splitters==1.2.0
 lorem-text==3.0
