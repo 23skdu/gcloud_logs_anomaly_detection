@@ -5,7 +5,7 @@
 # vector storage is required (see README.md) so an unrelated PyPI package named
 # "longbow" is never pulled into the runtime environment.
 
-pandas==3.1.1
+pandas==3.1.2
 scikit-learn==1.9.1
 google-cloud-logging==3.17.1
 seaborn==0.13.2
