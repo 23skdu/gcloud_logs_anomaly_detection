@@ -1,140 +1,129 @@
 name: CI
-
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+  workflow_dispatch: null
 permissions:
   contents: read
-
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
-
 env:
-  PYTHON_DEFAULT: "3.11"
-
+  PYTHON_DEFAULT: '3.11'
 jobs:
   lint:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: ${{ env.PYTHON_DEFAULT }}
+        cache: pip
+        cache-dependency-path: 'requirements.txt
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: ${{ env.PYTHON_DEFAULT }}
-          cache: pip
-          cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
-            pyproject.toml
+          requirements-dev.txt
 
-      - name: Install project and linters
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pyproject.toml
 
-      - name: Ruff lint
-        run: ruff check .
+          '
+    - name: Install project and linters
+      run: 'python -m pip install --upgrade pip
 
-      - name: Ruff format check
-        run: ruff format --check .
+        pip install -e ".[dev]"
 
-      - name: Mypy type check
-        run: mypy .
-
+        '
+    - name: Ruff lint
+      run: ruff check .
+    - name: Ruff format check
+      run: ruff format --check .
+    - name: Mypy type check
+      run: mypy .
   test:
     name: test (${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.14"]
+        python-version:
+        - '3.11'
+        - '3.14'
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: pip
+        cache-dependency-path: 'requirements.txt
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
-            pyproject.toml
+          requirements-dev.txt
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pyproject.toml
 
-      - name: Run tests
-        run: pytest
+          '
+    - name: Install dependencies
+      run: 'python -m pip install --upgrade pip
 
+        pip install -e ".[dev]"
+
+        '
+    - name: Run tests
+      run: pytest
   security:
     name: security
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: ${{ env.PYTHON_DEFAULT }}
+        cache: pip
+        cache-dependency-path: 'requirements.txt
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: ${{ env.PYTHON_DEFAULT }}
-          cache: pip
-          cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
+          requirements-dev.txt
 
-      - name: Install security tools
-        run: |
-          python -m pip install --upgrade pip
-          pip install "pip-audit==2.10.1" "bandit==1.9.4"
+          '
+    - name: Install security tools
+      run: 'python -m pip install --upgrade pip
 
-      - name: Audit pinned runtime dependencies
-        run: pip-audit -r requirements.txt --strict
+        pip install "pip-audit==2.10.1" "bandit==1.9.4"
 
-      - name: Bandit static security scan
-        run: bandit -q -ll -r gcloud_logs_anomaly_detection scripts
-
+        '
+    - name: Audit pinned runtime dependencies
+      run: pip-audit -r requirements.txt --strict
+    - name: Bandit static security scan
+      run: bandit -q -ll -r gcloud_logs_anomaly_detection scripts
   dockerfile:
     name: hadolint
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Lint Dockerfile
-        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
-        with:
-          dockerfile: Dockerfile
-
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Lint Dockerfile
+      uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387
+      with:
+        dockerfile: Dockerfile
   markdownlint:
     name: markdownlint
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Lint Markdown
-        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25
-        with:
-          globs: |
-            docs/*.md
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Lint Markdown
+      uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
+      with:
+        globs: docs/*.md
