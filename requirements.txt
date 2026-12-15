@@ -10,7 +10,7 @@ scikit-learn==1.9.1
 google-cloud-logging==3.17.2
 seaborn==0.13.2
 matplotlib==3.11.2
-langchain==1.5.3
+langchain==1.6.0
 langchain-google-genai==4.6.0
 langchain-ollama==1.2.0
 langchain-text-splitters==1.2.0
